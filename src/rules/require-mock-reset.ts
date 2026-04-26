@@ -16,6 +16,7 @@
 import { type TSESTree, type JSONSchema, AST_NODE_TYPES, ESLintUtils } from '@typescript-eslint/utils';
 
 const createRule = ESLintUtils.RuleCreator(
+    // Stryker disable next-line StringLiteral -- documentation URL; does not affect linting behavior
     name => `https://github.com/hughescr/eslint-plugin-test-hygiene/blob/main/docs/rules/${name}.md`
 );
 

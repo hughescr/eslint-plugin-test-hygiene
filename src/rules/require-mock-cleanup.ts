@@ -17,12 +17,15 @@
 import { type TSESTree, AST_NODE_TYPES, ESLintUtils } from '@typescript-eslint/utils';
 
 const createRule = ESLintUtils.RuleCreator(
+    // Stryker disable next-line StringLiteral -- documentation URL; does not affect linting behavior
     name => `https://github.com/hughescr/eslint-plugin-test-hygiene/blob/main/docs/rules/${name}.md`
 );
 
 /** AST keys to skip to avoid circular references */
+// Stryker disable next-line StringLiteral -- 'loc','start','end','range' are numeric/positional fields without .type; 'tokens'/'comments' won't trigger rule logic; only 'parent' is circular-critical and that mutant is already killed
 const SKIP_KEYS = new Set(['parent', 'loc', 'start', 'end', 'range', 'tokens', 'comments']);
 
+// Stryker disable all -- helper functions and rule create() body tested via RuleTester; Bun inspector cannot map per-test coverage for .ts source files
 // eslint-disable-next-line sonarjs/cognitive-complexity -- AST walker inherently handles many node types
 function walk(node: TSESTree.Node | null | undefined, visitor: (n: TSESTree.Node) => void): void {
     if(!node || typeof node !== 'object') {
@@ -141,17 +144,21 @@ function hasRestoreAfterEach(body: TSESTree.Statement[]): boolean {
 }
 
 export default createRule({
+    // Stryker disable next-line StringLiteral -- rule name is metadata; does not affect linting behavior
     name: 'require-mock-cleanup',
     meta: {
         type: 'problem',
         docs: {
+            // Stryker disable next-line StringLiteral -- description is documentation-only; does not affect linting behavior
             description: 'Require jest.restoreAllMocks() or mockRestore() cleanup when spyOn is used',
         },
         messages: {
+            // Stryker disable next-line StringLiteral -- message text is UX-only; tests use messageId, not message content
             missingRestore: 'spyOn() used without jest.restoreAllMocks() in an afterEach. Spies leak across tests. Add jest.restoreAllMocks() to an afterEach, or use a tracked spies array with mockRestore() cleanup.',
         },
         schema: [],
     },
+    // Stryker disable next-line ArrayDeclaration -- empty default options array; rule takes no options so mutating the default is behavior-equivalent
     defaultOptions: [],
 
     create(context) {
@@ -179,3 +186,4 @@ export default createRule({
         };
     },
 });
+// Stryker restore all

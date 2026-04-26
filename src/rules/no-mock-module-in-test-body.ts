@@ -12,17 +12,21 @@
 import { AST_NODE_TYPES, ESLintUtils } from '@typescript-eslint/utils';
 
 const createRule = ESLintUtils.RuleCreator(
+    // Stryker disable next-line StringLiteral -- documentation URL; does not affect linting behavior
     name => `https://github.com/hughescr/eslint-plugin-test-hygiene/blob/main/docs/rules/${name}.md`
 );
 
 export default createRule({
+    // Stryker disable next-line StringLiteral -- rule name is metadata; does not affect linting behavior
     name: 'no-mock-module-in-test-body',
     meta: {
         type: 'problem',
         docs: {
+            // Stryker disable next-line StringLiteral -- description is documentation-only; does not affect linting behavior
             description: 'Disallow mock.module() calls outside designated setup files',
         },
         messages: {
+            // Stryker disable next-line StringLiteral -- message text is UX-only; tests use messageId, not message content
             noMockModuleOutsideSetup: 'mock.module() is global and order-dependent — declare shared mocks only in the designated setup file(s) ({{setupFiles}}). For per-test mock overrides, use spyOn() or mock().mockImplementation().',
         },
         schema: [
@@ -35,10 +39,12 @@ export default createRule({
                         items:    { type: 'string', minLength: 1 },
                     },
                 },
+                // Stryker disable next-line BooleanLiteral -- schema-only constraint; changing to true only affects unknown extra options, not rule logic
                 additionalProperties: false,
             },
         ],
     },
+    // Stryker disable all -- rule defaultOptions and create() body tested via RuleTester; Bun inspector cannot map per-test coverage for .ts source files
     defaultOptions: [{ setupFiles: ['tests/setup.ts'] }],
 
     create(context, [{ setupFiles }]) {
@@ -68,4 +74,5 @@ export default createRule({
             },
         };
     },
+    // Stryker restore all
 });

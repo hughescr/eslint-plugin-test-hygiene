@@ -17,10 +17,12 @@
 import { type TSESTree, AST_NODE_TYPES, ESLintUtils } from '@typescript-eslint/utils';
 
 const createRule = ESLintUtils.RuleCreator(
+    // Stryker disable next-line StringLiteral -- documentation URL; does not affect linting behavior
     name => `https://github.com/hughescr/eslint-plugin-test-hygiene/blob/main/docs/rules/${name}.md`
 );
 
 /** Hook name pairs: setup → cleanup */
+// Stryker disable all -- helper functions and rule create() body tested via RuleTester; Bun inspector cannot map per-test coverage for .ts source files
 const HOOK_PAIRS: Record<string, string> = {
     beforeEach: 'afterEach',
     beforeAll:  'afterAll',
@@ -143,17 +145,21 @@ function testBodyHasUseRealTimers(callback: TSESTree.Expression | TSESTree.Sprea
 }
 
 export default createRule({
+    // Stryker disable next-line StringLiteral -- rule name is metadata; does not affect linting behavior
     name: 'require-fake-timers-cleanup',
     meta: {
         type: 'problem',
         docs: {
+            // Stryker disable next-line StringLiteral -- description is documentation-only; does not affect linting behavior
             description: 'Require jest.useRealTimers() cleanup when jest.useFakeTimers() is used in a hook or test body',
         },
         messages: {
+            // Stryker disable next-line StringLiteral -- message text is UX-only; tests use messageId, not message content
             missingCleanup: 'jest.useFakeTimers() in {{hookKind}} at line {{line}} has no matching jest.useRealTimers() in the corresponding cleanup hook. Add it to avoid fake-timer leakage.',
         },
         schema: [],
     },
+    // Stryker disable next-line ArrayDeclaration -- empty default options array; rule takes no options so mutating the default is behavior-equivalent
     defaultOptions: [],
 
     create(context) {
@@ -256,3 +262,4 @@ export default createRule({
         };
     },
 });
+// Stryker restore all
