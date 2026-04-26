@@ -1,18 +1,35 @@
 {
   "name": "@hughescr/eslint-plugin-test-hygiene",
-  "version": "0.9.0",
+  "version": "1.0.0",
   "description": "ESLint rules for test-file hygiene: fake-timer cleanup, mock cleanup, no module mocks in test bodies, mock-reset enforcement",
-  "keywords": ["eslint", "eslintplugin", "eslint-plugin", "jest", "bun-test", "mock", "test-hygiene"],
+  "keywords": [
+    "eslint",
+    "eslintplugin",
+    "eslint-plugin",
+    "jest",
+    "bun-test",
+    "mock",
+    "test-hygiene"
+  ],
   "license": "BSD-3-Clause",
   "author": "Craig Hughes <craig.npm@rungie.com>",
-  "repository": { "type": "git", "url": "git://github.com/hughescr/eslint-plugin-test-hygiene.git" },
+  "repository": {
+    "type": "git",
+    "url": "git://github.com/hughescr/eslint-plugin-test-hygiene.git"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
-    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" }
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
   },
-  "files": ["dist", "docs"],
+  "files": [
+    "dist",
+    "docs"
+  ],
   "sideEffects": false,
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
@@ -31,8 +48,15 @@
     "typecheck": "tsc --noEmit",
     "postversion": "git commit -m \"Bump package version to $npm_package_version\" package.json; git flow release start $npm_package_version; git flow release finish -m $npm_package_version $npm_package_version; git checkout develop; git merge main"
   },
-  "peerDependencies": { "@typescript-eslint/utils": ">=8.0.0", "eslint": ">=10.0.0" },
-  "peerDependenciesMeta": { "@typescript-eslint/utils": { "optional": true } },
+  "peerDependencies": {
+    "@typescript-eslint/utils": ">=8.0.0",
+    "eslint": ">=10.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@typescript-eslint/utils": {
+      "optional": true
+    }
+  },
   "devDependencies": {
     "@hughescr/eslint-config-default": "^5.1.0",
     "@hughescr/stryker-bun-runner": "^1.2.1",
@@ -50,6 +74,10 @@
     "knip": "^6.6.2",
     "typescript": "^6.0.3"
   },
-  "publishConfig": { "access": "public" },
-  "engines": { "node": ">=20.0.0" }
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
 }
